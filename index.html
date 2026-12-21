@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10233f" />
+  <title>RouteMate | Bus Reservation</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="app" class="app-shell">
+    <section id="loginView" class="login-layout">
+      <div class="login-art">
+        <div class="brand"><span class="brand-mark">R</span><span>RouteMate</span></div>
+        <div class="hero-copy">
+          <p class="eyebrow">YOUR JOURNEY STARTS HERE</p>
+          <h1>Travel made<br><em>simple.</em></h1>
+          <p>Find your route, reserve your seat, and keep every trip organised in one place.</p>
+        </div>
+        <div class="road-illustration" aria-hidden="true"><span>●</span><i></i><b>BUS</b></div>
+      </div>
+      <div class="login-panel">
+        <div class="mobile-brand brand"><span class="brand-mark">R</span><span>RouteMate</span></div>
+        <p class="eyebrow">WELCOME BACK</p>
+        <h2>Sign in to continue</h2>
+        <p class="muted">Use one of the demo accounts to explore the reservation system.</p>
+        <form id="loginForm" class="form-stack">
+          <label for="username">Username</label>
+          <input id="username" name="username" autocomplete="username" placeholder="e.g. user1" required />
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter password" required />
+          <p id="loginError" class="error-message" role="alert"></p>
+          <button class="btn btn-primary btn-wide" type="submit">Sign in <span>→</span></button>
+        </form>
+        <div class="demo-box"><strong>Demo login</strong><span>Username: <code>user1</code></span><span>Password: <code>pass1</code></span></div>
+        <p class="tiny-note">Demo project only. Accounts are stored in this browser and are not secure for real payments or private data.</p>
+      </div>
+    </section>
+
+    <section id="dashboardView" class="dashboard hidden">
+      <aside class="sidebar">
+        <div class="brand"><span class="brand-mark">R</span><span>RouteMate</span></div>
+        <p class="side-label">WORKSPACE</p>
+        <button class="nav-item active" data-page="overview"><span>▦</span> Overview</button>
+        <button class="nav-item" data-page="buses"><span>▤</span> Find a bus</button>
+        <button class="nav-item" data-page="bookings"><span>▣</span> My bookings</button>
+        <div class="sidebar-bottom"><div class="user-avatar" id="userAvatar">U</div><div class="user-meta"><strong id="sideUsername">User</strong><small>Passenger</small></div><button id="logoutBtn" class="logout-btn" title="Log out" aria-label="Log out">↪</button></div>
+      </aside>
+      <section class="main-area">
+        <header class="topbar"><div><p class="eyebrow" id="dateLabel">TRAVEL DESK</p><h2 id="pageHeading">Your travel overview</h2></div><div class="topbar-user"><span class="online-dot"></span><span id="topUsername">User</span></div></header>
+        <div id="pageContent" class="page-content"></div>
+        <footer>RouteMate <span>•</span> A student bus reservation project</footer>
+      </section>
+    </section>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
